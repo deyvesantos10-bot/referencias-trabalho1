@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#CDEBF4">
+  <meta name="description" content="Guia de referências científicas sobre embalagens ativas e inteligentes na conservação de alimentos.">
+  <title>Embalagens Ativas e Inteligentes na Conservação de Alimentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ice: #CDEBF4;
+      --ice-soft: #E9F6FA;
+      --ice-tint: #F2F9FC;
+      --blue: #8098B4;
+      --blue-mid: #68829F;
+      --blue-deep: #536D89;
+      --blue-darker: #3B536D;
+      --ink: #1F303F;
+      --ink-soft: #384C5D;
+      --muted: #607384;
+      --paper: #F7FBFC;
+      --white: #FFFFFF;
+      --line: #DCE8ED;
+      --line-strong: #C3D8E3;
+      --success: #2C7A68;
+      --success-bg: #E6F5F1;
+      --shadow-xs: 0 2px 8px rgba(38, 55, 70, 0.04);
+      --shadow-sm: 0 8px 24px rgba(53, 83, 105, 0.06);
+      --shadow-md: 0 18px 44px rgba(53, 83, 105, 0.11);
+      --shadow-lg: 0 24px 60px rgba(38, 55, 70, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 88% 0%, rgba(205, 235, 244, 0.85) 0%, rgba(205, 235, 244, 0) 34rem),
+        radial-gradient(circle at 8% 18%, rgba(205, 235, 244, 0.45) 0%, rgba(205, 235, 244, 0) 28rem);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    button, input, select { font-family: inherit; }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(205, 235, 244, 0.55);
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-darker), var(--blue), #78C3DA);
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky navigation */
+    .navbar {
+      position: sticky;
+      top: 4px;
+      z-index: 90;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 251, 252, 0.82);
+      border-bottom: 1px solid rgba(220, 232, 237, 0.85);
+      transition: box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-xs);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(83, 109, 137, 0.22);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .nav-link:hover {
+      color: var(--ink);
+      background: var(--ice-soft);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ice-soft);
+      border: 1px solid var(--line);
+      color: var(--blue-deep);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .nav-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-deep);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      padding: 64px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 36px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue-deep), var(--blue));
+    }
+    h1 {
+      margin: 20px 0 20px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--blue-deep);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.2;
+    }
+    .intro {
+      max-width: 680px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      line-height: 1.68;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--blue-deep);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      box-shadow: 0 8px 20px rgba(83, 109, 137, 0.22);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--blue-darker);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(59, 83, 109, 0.28);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .btn-secondary:hover {
+      background: var(--ice-tint);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* Side summary card in Hero */
+    .hero-aside {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .aside-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-deep);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--ice-tint);
+      border: 1px solid var(--line);
+    }
+    .stat-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .source-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--ice-soft), rgba(255, 255, 255, 0.9));
+      border: 1px solid rgba(128, 152, 180, 0.25);
+    }
+    .source-note .mark {
+      flex: 0 0 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--blue-deep);
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .source-note p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .source-note strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    /* Main Bibliography Section */
+    main {
+      padding: 12px 0 84px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 6px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .count-badge strong {
+      color: var(--blue-deep);
+      font-family: var(--font-mono);
+    }
+
+    /* Interactive Toolbar */
+    .toolbar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--blue);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .search-input::placeholder { color: #8395A5; }
+    .search-input:focus {
+      background: var(--white);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(128, 152, 180, 0.16);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: var(--ice-soft);
+      color: var(--blue-deep);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      transition: background 0.2s var(--ease);
+    }
+    .search-clear.visible { display: grid; }
+    .search-clear:hover { background: var(--ice); }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sort-select {
+      height: 44px;
+      padding: 0 34px 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23536D89' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+    .sort-select:focus, .sort-select:hover {
+      border-color: var(--blue);
+      background-color: var(--white);
+    }
+    .view-toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .view-btn {
+      width: 36px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .view-btn.active {
+      background: var(--white);
+      color: var(--blue-deep);
+      box-shadow: var(--shadow-xs);
+    }
+    .view-btn:hover:not(.active) { color: var(--ink); }
+
+    /* Topic Filter Chips */
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid #EEF4F7;
+    }
+    .filter-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .chip:hover {
+      border-color: var(--blue);
+      background: var(--ice-tint);
+      color: var(--ink);
+    }
+    .chip.active {
+      background: var(--blue-deep);
+      border-color: var(--blue-deep);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(83, 109, 137, 0.22);
+    }
+
+    /* Cards Grid & List */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cards.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+      animation: cardIn 0.45s var(--ease) both;
+    }
+    .cards.list-view .card {
+      min-height: 0;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      background: linear-gradient(90deg, var(--blue-deep), var(--ice));
+      opacity: 0;
+      transition: opacity 0.28s var(--ease);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--ice-soft);
+      border: 1px solid rgba(128, 152, 180, 0.22);
+      color: var(--blue-deep);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .year-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .tag {
+      color: var(--blue-deep);
+      background: var(--ice-tint);
+      border: 1px solid #D8E9F0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .authors {
+      margin: 0 0 8px;
+      color: var(--blue-deep);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .card h3 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .journal {
+      margin: auto 0 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .journal svg {
+      flex-shrink: 0;
+      color: var(--blue);
+      transform: translateY(2px);
+    }
+
+    .doi-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #EDF3F6;
+    }
+    .doi-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid #E7F0F4;
+    }
+    .doi {
+      min-width: 0;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      overflow-wrap: anywhere;
+    }
+    .copy-mini {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: var(--blue-deep);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .copy-mini:hover {
+      background: var(--ice-soft);
+      color: var(--blue-darker);
+    }
+    .copy-mini.copied {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cite-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .cite-btn:hover {
+      background: var(--ice-tint);
+      border-color: var(--blue);
+      color: var(--ink);
+    }
+    .cite-btn.copied {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .open-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--blue-deep);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .open-link:hover {
+      background: var(--blue-darker);
+      transform: translateX(2px);
+      box-shadow: 0 6px 16px rgba(59, 83, 109, 0.22);
+    }
+    .open-link svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s var(--ease);
+    }
+    .open-link:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 52px 24px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 {
+      margin: 12px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+    .empty-state p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Closing Callout */
+    .closing {
+      margin-top: 38px;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--ice) 0%, var(--ice-soft) 100%);
+      border: 1px solid rgba(128, 152, 180, 0.28);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .closing-icon {
+      flex: 0 0 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--white);
+      color: var(--blue-deep);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .closing strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.02rem;
+      margin-bottom: 5px;
+    }
+    .closing p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--blue-deep);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ice-soft);
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .back-top:hover {
+      background: var(--ice);
+      transform: translateY(-2px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: calc(100% - 28px); }
+      .hero { padding: 42px 0 30px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; padding: 20px; }
+      .closing { flex-direction: column; padding: 22px; }
+      .view-toggle { display: none; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="topo">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <nav class="navbar" id="navbar" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </span>
+        <span>Guia de Referências</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#referencias">Referências</a>
+        <a class="nav-link" href="#como-utilizar">Como utilizar</a>
+      </div>
+
+      <span class="nav-pill" aria-label="Total de 6 publicações">
+        <span class="nav-pill-dot" aria-hidden="true"></span>
+        06 DOI
+      </span>
+    </div>
+  </nav>
+
+  <header class="hero" id="sobre">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Guia de referências científicas</div>
+        <h1>
+          EMBALAGENS ATIVAS E INTELIGENTES NA CONSERVAÇÃO DE ALIMENTOS:
+          <span>avanços tecnológicos e desafios para a sustentabilidade</span>
+        </h1>
+        <p class="intro">
+          Um guia de consulta para acessar os estudos científicos que fundamentam o tema, explorar as pesquisas e conhecer os avanços apresentados na literatura.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#referencias">
+            Explorar referências
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a class="btn-secondary" href="#como-utilizar">
+            Como utilizar este guia
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="Resumo da bibliografia">
+        <p class="aside-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          Panorama da seleção
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value">06</span>
+            <span class="stat-label">Publicações</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">2022–26</span>
+            <span class="stat-label">Período</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">06</span>
+            <span class="stat-label">Periódicos</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Links DOI</span>
+          </div>
+        </div>
+        <div class="source-note">
+          <div class="mark" aria-hidden="true">i</div>
+          <p>
+            <strong>Sobre este trabalho</strong>
+            Este trabalho foi escrito com base nas referências científicas reunidas nesta página. Cada publicação pode ser acessada diretamente pelo respectivo link do DOI.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container" id="referencias">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Bibliografia</div>
+        <h2>Acesse as referências</h2>
+      </div>
+      <div class="count-badge" id="countBadge">
+        <strong id="visibleCount">06</strong> de 06 publicações científicas
+      </div>
+    </div>
+
+    <div class="toolbar" role="region" aria-label="Filtros e busca de referências">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar por autor, título, periódico, tema ou DOI..."
+            aria-label="Buscar referências científicas"
+          >
+          <button type="button" id="searchClear" class="search-clear" aria-label="Limpar busca">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <select id="sortSelect" class="sort-select" aria-label="Ordenar referências">
+            <option value="default">Ordem original (01–06)</option>
+            <option value="year-desc">Ano: mais recentes</option>
+            <option value="year-asc">Ano: mais antigos</option>
+            <option value="author-asc">Autor: A–Z</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Modo de visualização">
+            <button type="button" class="view-btn active" id="gridViewBtn" aria-label="Visualização em grade" title="Grade">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+              </svg>
+            </button>
+            <button type="button" class="view-btn" id="listViewBtn" aria-label="Visualização em lista" title="Lista">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-chips" id="filterChips" role="group" aria-label="Filtrar por tema">
+        <span class="filter-label">Temas:</span>
+        <button type="button" class="chip active" data-tag="all">Todos (06)</button>
+        <button type="button" class="chip" data-tag="Sustentabilidade">Sustentabilidade</button>
+        <button type="button" class="chip" data-tag="Embalagem inteligente">Embalagem inteligente</button>
+        <button type="button" class="chip" data-tag="Conservação de alimentos">Conservação de alimentos</button>
+        <button type="button" class="chip" data-tag="Monitoramento de frescor">Monitoramento de frescor</button>
+        <button type="button" class="chip" data-tag="Embalagens sustentáveis">Embalagens sustentáveis</button>
+        <button type="button" class="chip" data-tag="Antocianinas">Antocianinas</button>
+      </div>
+    </div>
+
+    <section class="cards" id="cardsGrid" aria-label="Referências científicas"></section>
+
+    <div class="empty-state" id="emptyState" role="status">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8098B4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <h3>Nenhuma referência encontrada</h3>
+      <p>Tente ajustar os termos da busca ou remover o filtro de tema selecionado.</p>
+      <button type="button" class="btn-secondary" id="resetFiltersBtn">Limpar filtros</button>
+    </div>
+
+    <aside class="closing" id="como-utilizar">
+      <div class="closing-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+        </svg>
+      </div>
+      <div>
+        <strong>Como utilizar este guia</strong>
+        <p>Selecione “Acessar artigo” no cartão desejado. O link abrirá a página da publicação por meio do DOI, onde você poderá consultar as informações bibliográficas e verificar as opções de acesso disponibilizadas pelo periódico.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>Guia de referências · Embalagens ativas e inteligentes</span>
+      <span>Links direcionados aos identificadores DOI informados.</span>
+      <a class="back-top" href="#topo">
+        Voltar ao topo
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const REFERENCES = [
+      {
+        number: "01",
+        order: 1,
+        tag: "Sustentabilidade",
+        authors: "AGUSTIN-SALAZAR, S. et al.",
+        year: 2024,
+        title: "Cellulose-based sustainable packaging of leafy vegetables: an experimental study on the shelf life of baby spinach.",
+        journalName: "Organic Agriculture",
+        journalDetails: ", v. 14, p. 167–180, 2024.",
+        doi: "10.1007/s13165-023-00450-5",
+        url: "https://doi.org/10.1007/s13165-023-00450-5"
+      },
+      {
+        number: "02",
+        order: 2,
+        tag: "Embalagem inteligente",
+        authors: "AKHILA, K. et al.",
+        year: 2024,
+        title: "Plant phytochemicals as bio-responsive compounds in smart packaging for food spoilage detection: a comprehensive review.",
+        journalName: "Sustainable Food Technology",
+        journalDetails: ", v. 2, p. 860–875, 2024.",
+        doi: "10.1039/D4FB00072B",
+        url: "https://doi.org/10.1039/D4FB00072B"
+      },
+      {
+        number: "03",
+        order: 3,
+        tag: "Conservação de alimentos",
+        authors: "LIAO, X. et al.",
+        year: 2023,
+        title: "Effect of Composite Edible Coatings Combined with Modified Atmosphere Packaging on the Storage Quality and Microbiological Properties of Fresh-Cut Pineapple.",
+        journalName: "Foods",
+        journalDetails: ", v. 12, n. 6, art. 1344, 2023.",
+        doi: "10.3390/foods12061344",
+        url: "https://doi.org/10.3390/foods12061344"
+      },
+      {
+        number: "04",
+        order: 4,
+        tag: "Monitoramento de frescor",
+        authors: "MA, P.; WANG, Y.; FAN, K.",
+        year: 2026,
+        title: "Intelligent packaging films based on anthocyanins: A review of structural properties, biodegradable polymers, application and prospects in food freshness monitoring.",
+        journalName: "Food Chemistry: X",
+        journalDetails: ", v. 34, art. 103634, 2026.",
+        doi: "10.1016/j.fochx.2026.103634",
+        url: "https://doi.org/10.1016/j.fochx.2026.103634"
+      },
+      {
+        number: "05",
+        order: 5,
+        tag: "Embalagens sustentáveis",
+        authors: "MICHALISZYN-GABRYŚ, B. et al.",
+        year: 2022,
+        title: "Challenges for Sustainability in Packaging of Fresh Vegetables in Organic Farming.",
+        journalName: "Sustainability",
+        journalDetails: ", v. 14, n. 9, art. 5346, 2022.",
+        doi: "10.3390/su14095346",
+        url: "https://doi.org/10.3390/su14095346"
+      },
+      {
+        number: "06",
+        order: 6,
+        tag: "Antocianinas",
+        authors: "REMEDIO, L. N.; QUINAYÁ, C. P.",
+        year: 2024,
+        title: "Intelligent Packaging Systems with Anthocyanin: Influence of Different Polymers and Storage Conditions.",
+        journalName: "Polymers",
+        journalDetails: ", v. 16, n. 20, art. 2886, 2024.",
+        doi: "10.3390/polym16202886",
+        url: "https://doi.org/10.3390/polym16202886"
+      }
+    ];
+
+    const state = {
+      query: "",
+      tag: "all",
+      sort: "default",
+      view: "grid"
+    };
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const visibleCount = document.getElementById("visibleCount");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const sortSelect = document.getElementById("sortSelect");
+    const filterChips = document.getElementById("filterChips");
+    const gridViewBtn = document.getElementById("gridViewBtn");
+    const listViewBtn = document.getElementById("listViewBtn");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const progressFill = document.getElementById("progressFill");
+    const navbar = document.getElementById("navbar");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    async function copyText(text, button, successLabel, toastMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      const original = button.innerHTML;
+      button.classList.add("copied");
+      button.textContent = successLabel;
+      showToast(toastMessage);
+      setTimeout(() => {
+        button.classList.remove("copied");
+        button.innerHTML = original;
+      }, 1800);
+    }
+
+    function formatAbntCitation(ref) {
+      return `${ref.authors} ${ref.title} ${ref.journalName}${ref.journalDetails} DOI: ${ref.doi}.`;
+    }
+
+    function getFilteredReferences() {
+      const q = state.query.trim().toLowerCase();
+      let list = REFERENCES.filter((ref) => {
+        const matchesTag = state.tag === "all" || ref.tag === state.tag;
+        if (!matchesTag) return false;
+        if (!q) return true;
+        const haystack = `${ref.number} ${ref.tag} ${ref.authors} ${ref.year} ${ref.title} ${ref.journalName} ${ref.journalDetails} ${ref.doi}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (state.sort === "year-desc") {
+        list = [...list].sort((a, b) => b.year - a.year || a.order - b.order);
+      } else if (state.sort === "year-asc") {
+        list = [...list].sort((a, b) => a.year - b.year || a.order - b.order);
+      } else if (state.sort === "author-asc") {
+        list = [...list].sort((a, b) => a.authors.localeCompare(b.authors, "pt-BR"));
+      }
+      return list;
+    }
+
+    function renderCards() {
+      const items = getFilteredReferences();
+      visibleCount.textContent = String(items.length).padStart(2, "0");
+
+      if (items.length === 0) {
+        cardsGrid.innerHTML = "";
+        emptyState.classList.add("visible");
+        return;
+      }
+
+      emptyState.classList.remove("visible");
+      cardsGrid.innerHTML = items.map((ref, idx) => `
+        <article class="card" style="animation-delay: ${idx * 45}ms">
+          <div class="card-top">
+            <div class="card-meta-left">
+              <span class="number">${ref.number}</span>
+              <span class="year-pill">${ref.year}</span>
+            </div>
+            <span class="tag">${ref.tag}</span>
+          </div>
+
+          <p class="authors">${ref.authors} · ${ref.year}</p>
+          <h3>${ref.title}</h3>
+
+          <p class="journal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span><em>${ref.journalName}</em>${ref.journalDetails}</span>
+          </p>
+
+          <div class="doi-row">
+            <div class="doi-line">
+              <span class="doi">DOI: ${ref.doi}</span>
+              <button type="button" class="copy-mini" data-copy-doi="${ref.doi}" aria-label="Copiar DOI ${ref.doi}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                Copiar DOI
+              </button>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="cite-btn" data-copy-cite="${ref.number}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+                </svg>
+                Copiar referência
+              </button>
+
+              <a class="open-link" href="${ref.url}" target="_blank" rel="noopener noreferrer">
+                Acessar artigo
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 3h8v8M13 3 4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    cardsGrid.addEventListener("click", (event) => {
+      const doiBtn = event.target.closest("[data-copy-doi]");
+      if (doiBtn) {
+        const doi = doiBtn.getAttribute("data-copy-doi");
+        copyText(doi, doiBtn, "Copiado!", "DOI copiado para a área de transferência.");
+        return;
+      }
+      const citeBtn = event.target.closest("[data-copy-cite]");
+      if (citeBtn) {
+        const num = citeBtn.getAttribute("data-copy-cite");
+        const ref = REFERENCES.find((item) => item.number === num);
+        if (ref) {
+          copyText(formatAbntCitation(ref), citeBtn, "Referência copiada!", "Referência bibliográfica copiada.");
+        }
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      searchClear.classList.toggle("visible", state.query.length > 0);
+      renderCards();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.query = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      renderCards();
+    });
+
+    sortSelect.addEventListener("change", () => {
+      state.sort = sortSelect.value;
+      renderCards();
+    });
+
+    filterChips.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (!chip) return;
+      state.tag = chip.getAttribute("data-tag");
+      filterChips.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
+      chip.classList.add("active");
+      renderCards();
+    });
+
+    gridViewBtn.addEventListener("click", () => {
+      state.view = "grid";
+      cardsGrid.classList.remove("list-view");
+      gridViewBtn.classList.add("active");
+      listViewBtn.classList.remove("active");
+    });
+
+    listViewBtn.addEventListener("click", () => {
+      state.view = "list";
+      cardsGrid.classList.add("list-view");
+      listViewBtn.classList.add("active");
+      gridViewBtn.classList.remove("active");
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      state.query = "";
+      state.tag = "all";
+      state.sort = "default";
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      sortSelect.value = "default";
+      filterChips.querySelectorAll(".chip").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-tag") === "all");
+      });
+      renderCards();
+    });
+
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+      navbar.classList.toggle("scrolled", scrollTop > 12);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    renderCards();
+  </script>
+</body>
+</html>
